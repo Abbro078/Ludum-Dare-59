@@ -37,7 +37,8 @@ public class LevelManager : MonoBehaviour
 
     private void Start()
     {
-        StartDay(CurrentDayIndex);
+        int savedDay = SaveManager.LoadCurrentDay();
+        StartDay(savedDay);
     }
 
     public void StartDay(int dayIndex)
@@ -54,6 +55,11 @@ public class LevelManager : MonoBehaviour
         trainsPassedToday = 0;
         trainsSpawnedToday = 0;
 
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.ResetScore();
+        }
+
         Debug.Log($"Starting {currentDaySettings.dayName}!");
 
         CleanupDay();
@@ -67,6 +73,10 @@ public class LevelManager : MonoBehaviour
         else
         {
             layoutToUse = FindFirstObjectByType<JunctionLayout>();
+            if (layoutToUse != null)
+            {
+                currentTrackLayoutInstance = layoutToUse.gameObject;
+            }
         }
 
         if (layoutToUse == null)
@@ -129,7 +139,19 @@ public class LevelManager : MonoBehaviour
             GameManager.Instance.HideDayCompleteUI();
         }
         
-        StartDay(CurrentDayIndex + 1);
+        int nextDayIndex = CurrentDayIndex + 1;
+
+        if (nextDayIndex >= campaign.days.Count)
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.GameWon();
+            }
+            return;
+        }
+
+        SaveManager.SaveCurrentDay(nextDayIndex);
+        StartDay(nextDayIndex);
     }
 
     private void CleanupDay()

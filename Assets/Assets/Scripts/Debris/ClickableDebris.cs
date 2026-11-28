@@ -20,8 +20,6 @@ public class ClickableDebris : DebrisBase
         {
             PlayClickSound();
             
-            // Optional: You could add a visual squish/shake effect here!
-            // transform.localScale = Vector3.one * 0.9f; 
         }
     }
 

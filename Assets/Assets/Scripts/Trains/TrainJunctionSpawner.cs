@@ -2,12 +2,6 @@ using UnityEngine;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 
-/// <summary>
-/// Manages timed train spawning at a 4-way junction, with a pre-spawn UI warning sequence.
-///
-/// The Spawner simply triggers the warning UI manager every <see cref="spawnCycleDuration"/> seconds.
-/// The <see cref="TrainWarningUI"/> handles the exact timings (warning sign, route show, train spawn).
-/// </summary>
 public class TrainJunctionSpawner : MonoBehaviour
 {
     public enum TrackDirection

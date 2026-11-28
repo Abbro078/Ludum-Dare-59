@@ -4,11 +4,6 @@ using UnityEngine.InputSystem; // Required for the New Input System!
 using System.Collections;
 using System.Collections.Generic;
 
-/// <summary>
-/// Place this on your physical Gate GameObject.
-/// Attach a CHILD GameObject with a trigger Collider that spans the full crossing zone
-/// and tag it "CrossingZone" — trains entering/exiting that trigger are tracked here.
-/// </summary>
 public class CrossingGate : MonoBehaviour
 {
     [Header("Gate State")]

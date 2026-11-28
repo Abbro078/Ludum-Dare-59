@@ -3,15 +3,6 @@ using UnityEngine.UI;
 using System;
 using System.Collections;
 
-/// <summary>
-/// Manages the warning display for trains spawning. 
-/// Placed on a single Canvas object that contains the 4 directional images.
-/// 
-/// Sequence:
-///   1. [Phase 1] Show the generic warning sprite in the corresponding direction's Image.
-///   2. [Phase 2] Swap the sprite in that same Image to the route's destination sprite.
-///   3. At the end of phase 2, hide the image and spawn the train.
-/// </summary>
 public class TrainWarningUI : MonoBehaviour
 {
     [Header("UI References — Direction Sprites")]

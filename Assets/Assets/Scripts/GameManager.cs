@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -20,6 +21,13 @@ public class GameManager : MonoBehaviour
 
     [Tooltip("Panel to show when the day is complete.")]
     public GameObject dayCompletePanel;
+
+    [Tooltip("Panel to show when the entire campaign is beaten.")]
+    public GameObject gameWonPanel;
+
+    [Header("Buttons")]
+    [Tooltip("Restart button on the Game Over panel.")]
+    public Button restartButton;
 
     [Header("Scene Routing")]
     [Tooltip("The exact name of your Main Menu scene.")]
@@ -45,6 +53,12 @@ public class GameManager : MonoBehaviour
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
         if (pausePanel != null) pausePanel.SetActive(false);
         if (dayCompletePanel != null) dayCompletePanel.SetActive(false);
+        if (gameWonPanel != null) gameWonPanel.SetActive(false);
+
+        if (restartButton != null)
+        {
+            restartButton.onClick.AddListener(RestartLevel);
+        }
     }
 
     public void AddPoint()
@@ -52,6 +66,12 @@ public class GameManager : MonoBehaviour
         if (isGameOver) return;
 
         Score++;
+        UpdateScoreUI();
+    }
+
+    public void ResetScore()
+    {
+        Score = 0;
         UpdateScoreUI();
     }
 
@@ -85,6 +105,23 @@ public class GameManager : MonoBehaviour
         Debug.Log("Game Over!");
     }
 
+    public void GameWon()
+    {
+        if (isGameOver) return;
+
+        isGameOver = true;
+
+        if (gameWonPanel != null)
+        {
+            gameWonPanel.SetActive(true);
+        }
+
+        Time.timeScale = 0f;
+        AudioListener.pause = true; 
+
+        Debug.Log("Campaign Beaten!");
+    }
+
     public void RestartGame()
     {
         Time.timeScale = 1f;
@@ -115,6 +152,13 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         AudioListener.pause = false;
         UnityEngine.SceneManagement.SceneManager.LoadScene(mainMenuSceneName);
+    }
+
+    public void RestartLevel()
+    {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
     }
 
     public void ShowDayCompleteUI(int finalScore)
